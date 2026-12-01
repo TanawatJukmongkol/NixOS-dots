@@ -59,6 +59,7 @@
     #   persistencedSha256 = "sha256-ETRfj2/kPbKYX1NzE0dGr/ulMuzbICIpceXdCRDkAxA=";
     # };
   };
+  hardware.nvidia-container-toolkit.enable = true;
   hardware.keyboard.qmk.enable = true;
   hardware.opentabletdriver = {
     enable = true;

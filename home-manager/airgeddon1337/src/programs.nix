@@ -260,6 +260,7 @@
 			open-vsx.mkhl.direnv
 			open-vsx.tomoki1207.pdf
 			open-vsx.ms-azuretools.vscode-docker
+			open-vsx."3timeslazy".vscodium-devpodcontainers
 		]);
 		common-settings = {
 			"editor.renderWhitespace" = "all";
@@ -309,11 +310,5 @@
 				userSettings = common-settings;
 			};
 		};
-	};
-	programs.direnv = {
-		enable = true;
-		silent = true;
-		nix-direnv.enable = true;
-		enableZshIntegration = true;
 	};
 }

@@ -44,7 +44,7 @@ GRUB_GFXPAYLOAD_LINUX=keep
     theme = "mikuboot";
   };
 
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_17;
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
   boot.kernelModules = [
 	"hp-wmi"
 	"i915"

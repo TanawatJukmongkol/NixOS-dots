@@ -6,8 +6,8 @@
       enable = true;
     };
     firewall = {
-      allowedTCPPorts = [ 22 53 67 80 443 ];
-      allowedUDPPorts = [ 22 53 67 80 443 ];
+      allowedTCPPorts = [ 53 6969 ];
+      allowedUDPPorts = [ 53 6969 ];
       allowedTCPPortRanges = [
         { from = 1000; to = 65535; }
       ];
@@ -15,9 +15,11 @@
         { from = 1000; to = 65535; }
       ];
     };
-	extraHosts = ''
-		127.0.0.3	tsirirak.42.fr
-		::1			tsirirak.42.fr
-	'';
+    nameservers = [ "9.9.9.9" "1.1.1.1" ];
+  };
+  services.resolved = {
+    enable = true;
+    dnssec = "true";
+    dnsovertls = "true";
   };
 }

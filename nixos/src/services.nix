@@ -124,4 +124,5 @@
   	enable = true;
   	openFirewall = true;
   };
+  services.mosquitto.enable = true;
 }

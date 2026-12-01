@@ -16,13 +16,25 @@
       };
     };
   };
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+	# withUWSM = true;
     # package = pkgs.unstable.hyprland;
     # portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
-    package = pkgs.hyprland-flake.hyprland;
-    portalPackage = pkgs.hyprland-flake.xdg-desktop-portal-hyprland;
+    # package = pkgs.hyprland-flake.hyprland;
+    # portalPackage = pkgs.hyprland-flake.xdg-desktop-portal-hyprland;
+  };
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+    xdgOpenUsePortal = true;
   };
   programs.nm-applet = {
     enable = true;

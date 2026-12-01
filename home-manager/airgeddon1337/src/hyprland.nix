@@ -123,6 +123,8 @@
 				"$mod SHIFT, M, fullscreen, 0"
 				"$mod, F, togglefloating"
 				"$mod, G, togglegroup"
+				"ALT, Tab, cyclenext,"
+				"ALT, Tab, bringactivetotop,"
 				"CTRL ALT, B, exec, pkill -USR1 waybar"
 				"CTRL ALT, G, lockgroups, toggle"
 				"CTRL ALT, right, changegroupactive, f"
@@ -201,12 +203,10 @@
 				"3, horizontal, workspace"
 			];
 			windowrule = [
-				"stayfocused, class:hyprland-share-picker"
-				"dimaround, class:hyprland-share-picker"
-				# "animation slide, notifications"
-				"opacity 0.85 0.8, class:codium"
-				"noscreenshare, title:(.*Private Browsing)"
-				"noscreenshare, class:^(vesktop)"
+				"stay_focused on, dim_around on, match:class hyprland-share-picker"
+				"opacity 0.85 0.8, match:class codium"
+				"no_screen_share on, match:title (.*Private Browsing)"
+				"no_screen_share on, match:class ^(vesktop)"
 			];
 		};
 		extraConfig = ''

@@ -64,8 +64,7 @@
 		git
 		git-lfs
 		# Programming Language
-		python3
-		pyenv
+		uv
 		nodejs
 		# Default minimal text editor
 		nano
@@ -80,6 +79,7 @@
 		tor
 		nyx
 		torsocks
+		nmap
 		
 		# Torrent
 		qbittorrent
