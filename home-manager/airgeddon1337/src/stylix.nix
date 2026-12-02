@@ -18,7 +18,9 @@
     # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-frappe.yaml";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
     #base16Scheme = "${pkgs.base16-schemes}/share/themes/mountain.yaml";
-    iconTheme = {
+    # Stylix master still targets 26.11 while nixpkgs unstable is 27.05.
+    enableReleaseChecks = false;
+    icons = {
       enable = true;
       light = "Flat-Remix-Cyan-Light";
       dark = "Flat-Remix-Cyan-Dark";

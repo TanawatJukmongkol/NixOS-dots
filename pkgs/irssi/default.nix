@@ -18,7 +18,12 @@ stdenv.mkDerivation rec {
     "--with-perl=yes"
     "--with-otr=yes"
     "--enable-true-color"
+    # newer perl MakeMaker chokes on the silent-rules echo wrapper
+    "--disable-silent-rules"
   ];
+
+  # 1.2.3 predates C23 (GCC 15 default)
+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
   meta = {
     homepage    = "https://irssi.org";

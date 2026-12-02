@@ -36,12 +36,10 @@
 		'';
 		package = pkgs.unstable.kitty;
 	};
-	programs.neovim =
-	let
-		toLua = str: "lua << EOF\n${str}\nEOF\n";
-	in
-	{
+	programs.neovim = {
 		enable = true;
+		withPython3 = true;
+		withRuby = true;
 		defaultEditor = true;
 		viAlias = true;
 		vimAlias = true;
@@ -50,7 +48,8 @@
 			transparent-nvim
 			{
 				plugin = telescope-nvim;
-				config = toLua ''
+				type = "lua";
+				config = ''
 					local builtin = require('telescope.builtin')
 					require('telescope').setup{
 						defaults = {
@@ -76,6 +75,7 @@
 			}
 			vim-airline {
 				plugin = vim-airline-themes;
+				type = "viml";
 				config = ''
 					let g:airline_powerline_fonts = 1
 					let g:airline_theme = 'base16'
@@ -83,13 +83,15 @@
 			}
 			{
 				plugin = comment-nvim;
-				config = toLua ''
+				type = "lua";
+				config = ''
 					require("Comment").setup {}
 				'';
 			}
 			nvim-lspconfig mason-nvim {
 				plugin = mason-lspconfig-nvim;
-				config = toLua ''
+				type = "lua";
+				config = ''
 					require("mason").setup()
 					require("mason-lspconfig").setup {
 						ensure_installed = {
@@ -109,7 +111,8 @@
 			}
 			cmp-nvim-lsp cmp-buffer cmp-path cmp-cmdline {
 				plugin = nvim-cmp;
-				config = toLua ''
+				type = "lua";
+				config = ''
 					local cmp = require('cmp');
 					cmp.setup {
 						mapping = cmp.mapping.preset.insert({
@@ -153,7 +156,8 @@
 					p.tree-sitter-c
 					p.tree-sitter-rust
 				]));
-				config = toLua ''
+				type = "lua";
+				config = ''
 					require('nvim-treesitter.configs').setup {
 						ensure_installed = {},
 						auto_install = false,
@@ -164,7 +168,8 @@
 			}
 			{
 				plugin = lsp_signature-nvim;
-				config = toLua ''
+				type = "lua";
+				config = ''
 					local cfg = {}  -- add your config here
 					require "lsp_signature".setup(cfg)
 				'';
@@ -251,7 +256,7 @@
 			frame_timing=1;
 		};
 	};
-	programs.vscode = let
+	programs.vscodium = let
 		common-ext = (with pkgs.nix-vscode-extensions; [
 			vscode-marketplace.leonardssh.vscord
 			open-vsx.medo64.render-crlf

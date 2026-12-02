@@ -9,18 +9,26 @@
       enableHybridCodec = true;
     };
 
-    hyprland-flake = inputs.hyprland.packages.${final.system};
-    hyprland-pkgs = inputs.hyprland.inputs.nixpkgs.legacyPackages.${final.system};
-    hyprland-plugins = inputs.hyprland-plugins.packages.${final.system};
-    hyprspace-flake = inputs.Hyprspace.packages.${final.system};
-    prismlauncher-quacked = inputs.prismlauncher.packages.${final.system}.prismlauncher;
-    envyctrl = inputs.envycontrol.packages.${final.system}.default;
-    nix-vscode-extensions = inputs.nix-vscode-extensions.extensions.${final.system};
+    hyprland-flake = inputs.hyprland.packages.${final.stdenv.hostPlatform.system};
+    hyprland-pkgs = inputs.hyprland.inputs.nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system};
+    hyprland-plugins = inputs.hyprland-plugins.packages.${final.stdenv.hostPlatform.system};
+    hyprspace-flake = inputs.Hyprspace.packages.${final.stdenv.hostPlatform.system};
+    prismlauncher-quacked = inputs.prismlauncher.packages.${final.stdenv.hostPlatform.system}.prismlauncher;
+    # Built here from the flake source: upstream's package lacks a build format,
+    # which current buildPythonPackage rejects.
+    envyctrl = final.python3Packages.buildPythonApplication {
+      pname = "envycontrol";
+      version = "3.5.2";
+      src = inputs.envycontrol;
+      pyproject = true;
+      build-system = [final.python3Packages.setuptools];
+    };
+    nix-vscode-extensions = inputs.nix-vscode-extensions.extensions.${final.stdenv.hostPlatform.system};
   };
 
   unstable-packages = final: _prev: {
     unstable = import inputs.nixpkgs-unstable {
-      system = final.system;
+      system = final.stdenv.hostPlatform.system;
       config.allowUnfree = true;
     };
   };

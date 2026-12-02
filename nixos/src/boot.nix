@@ -48,7 +48,7 @@ GRUB_GFXPAYLOAD_LINUX=keep
   # at native resolution instead of the firmware framebuffer's mode.
   boot.initrd.kernelModules = [ "i915" ];
 
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelModules = [
 	"hp-wmi"
 	"i915"

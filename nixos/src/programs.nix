@@ -41,11 +41,15 @@
     indicator = true;
   };
   programs.zsh.enable = true;
+  programs.xppen = {
+    enable = true;
+    package = pkgs.xppen_3; # replaces xp-pen-g430-driver
+  };
   programs.dconf.enable = true;
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      xorg.libX11
+      libx11
       libGL
       libGLU
     ];
@@ -75,7 +79,6 @@
       proton-ge-bin
     ];
   };
-  programs.adb.enable = true;
   programs.partition-manager.enable = true;
   programs.wireshark.enable = true;
   programs.git = {

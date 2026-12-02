@@ -12,7 +12,8 @@
     #base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
     #base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-frappe.yaml";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
-    iconTheme = {
+    enableReleaseChecks = false;
+    icons = {
       enable = true;
       light = "Flat-Remix-Cyan-Light";
       dark = "Flat-Remix-Cyan-Dark";
@@ -21,6 +22,7 @@
     cursor = {
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";
+      size = 24;
     };
     polarity = "dark";
     opacity = {

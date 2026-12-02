@@ -71,7 +71,7 @@
 	home.packages = with pkgs; [
 		# Util
 		appimage-run
-		nvtopPackages.full
+		nvtop
 		powertop
 		powerstat
 		usbutils
@@ -79,7 +79,8 @@
 		nwg-displays
 		# fastfetch
 		waybar
-		rofi-wayland
+		playerctl
+		rofi
 		rofi-bluetooth
 		hyprpaper
 		btop
@@ -118,7 +119,7 @@
 		# })
 
 		irssi-v123
-		wireshark-qt
+		wireshark
 		# teams-for-linux
 		slack
 		# VM
@@ -143,7 +144,7 @@
 		# Fonts
 		tlwg
 		noto-fonts-cjk-sans
-		noto-fonts-emoji
+		noto-fonts-color-emoji
 		nerd-fonts.hack
 		nerd-fonts.fira-code
 		# programming

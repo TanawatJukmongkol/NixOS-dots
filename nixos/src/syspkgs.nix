@@ -6,6 +6,8 @@
 	environment.systemPackages = with pkgs; [
 		# cachix
 		cachix
+		# adb (programs.adb was removed; systemd handles uaccess)
+		android-tools
 		# System utils
 		tree
 		gzip
@@ -14,17 +16,17 @@
 		pulseaudio
 		bluez
 		bluez-tools
-		isoimagewriter
+		kdePackages.isoimagewriter
 		waypipe
 		pkg-config
-		nix-direnv-flakes
-		xorg.xhost
-		glxinfo
+		nix-direnv
+		xhost
+		pipewire.jack # provides pw-jack
+		mesa-demos
 		libva-utils
 		envyctrl
 		wineWow64Packages.waylandFull
 		# driver
-		xp-pen-g430-driver
 		maschine-mikro-mk3-driver
 		kdePackages.partitionmanager
 		kdePackages.plasma-workspace
@@ -59,7 +61,7 @@
 		clang
 		clang-tools
 		nixd
-		nixfmt-rfc-style
+		nixfmt
 		# Common packags
 		git
 		git-lfs

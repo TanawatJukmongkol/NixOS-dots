@@ -18,9 +18,9 @@
       variant = "";
       layout = "us";
     };
-    displayManager.defaultSession = "hyprland";
   };
   services.displayManager = {
+    defaultSession = "hyprland";
     sddm = {
       enable = true;
       wayland.enable = true;
@@ -35,11 +35,11 @@
     enable = true;
     enableQt5Integration = true;
   };
-  services.logind.extraConfig = ''
-    HandlePowerKey=ignore
-    HandleLidSwitch=suspend-then-hibernate
-    HandleLidSwitchExternalPower=hybrid-sleep
-  '';
+  services.logind.settings.Login = {
+    HandlePowerKey = "ignore";
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "hybrid-sleep";
+  };
   # services.upower.enable = true;
   services.usbmuxd = {
     enable = true;
@@ -64,13 +64,12 @@
     wireplumber.enable = true;
     alsa.enable = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable is deprecated (global LD_LIBRARY_PATH); run JACK apps via `pw-jack <app>`.
   };
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   services.fstrim.enable = true;
   services.udev.packages = with pkgs; [
-    android-udev-rules
     maschine-mikro-mk3-driver
     via
   ];
@@ -95,31 +94,28 @@
     nssmdns4 = true;
     nssmdns6 = true;
     wideArea = false;
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
-      domain = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
+      publish-workstation = true;
+      publish-domain = true;
     };
   };
   services.blueman.enable = true;
   services.geoclue2.enable = true;
   services.dbus = {
     enable = true;
-    packages = [ pkgs.libsForQt5.kpmcore ];
+    packages = [ pkgs.kdePackages.kpmcore ];
   };
   services.samba = {
     enable = true;
-    securityType = "user";
+    settings.global.security = "user";
     openFirewall = true;
   };
   services.printing.enable = true;
   # services.hardware.openrgb.enable = true;
   services.ratbagd.enable = true;
   systemd.services.NetworkManager-wait-online.enable = false;
-  systemd.sleep.extraConfig = ''
-    DefaultTimeoutStopSec=5s
-  '';
   services.tor = {
   	enable = true;
   	openFirewall = true;

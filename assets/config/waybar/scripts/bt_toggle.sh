@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 if bluetoothctl show | grep 'Powered: no' -q; then
   bluetoothctl power on
 else

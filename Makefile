@@ -2,7 +2,7 @@ HOST		=nixos
 
 NIX_FLAGS	= --extra-experimental-features "nix-command flakes"
 NIXOS_FLAGS	= -j 4 --cores 6 --show-trace
-HOME_FLAGS	= -j 4 --cores 6
+HOME_FLAGS	= -j 4 --cores 6 -b backup
 
 all: flake.lock switch home
 
@@ -30,6 +30,6 @@ boot:
 	sudo nixos-rebuild $(NIXOS_FLAGS) boot --install-bootloader --flake .#$(HOST)
 
 home:
-	home-manager $(HOME_FLAGS) --flake .#$(USER)@$(HOST) switch -b backup
+	home-manager $(HOME_FLAGS) --flake .#$(USER)@$(HOST) switch
 
 PHONY: all lock update test switch rescue boot home

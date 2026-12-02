@@ -64,14 +64,14 @@
 	home.packages = with pkgs; [
 		# Util
 		appimage-run
-		nvtopPackages.full
+		nvtop
 		powertop
 		powerstat
 		usbutils
 		cava
 		# fastfetch
 		waybar
-		rofi-wayland
+		rofi
 		rofi-bluetooth
 		hyprpaper
 		btop
@@ -82,8 +82,8 @@
 		wl-clipboard
 		cliphist
 		# File management
-		dolphin
-		ark
+		kdePackages.dolphin
+		kdePackages.ark
 		yazi
 		# Editors
 		# vscodium
@@ -97,23 +97,22 @@
 		chromium
 		vesktop # discord, but doesn't suck
 		irssi-v123
-		wireshark-qt
+		wireshark
 		# teams-for-linux
 		# VM
 		virt-manager
 		# Games
-		osu-lazer-bin-latest
+		osu-lazer-bin
 		prismlauncher-quacked
 		# Misc.
 		obsidian
 		glava
 		# Fonts
-		(nerdfonts.override {
-			fonts = [ "Hack" "FiraCode" ];
-		})
+		nerd-fonts.hack
+		nerd-fonts.fira-code
 		tlwg
 		noto-fonts-cjk-sans
-		noto-fonts-emoji
+		noto-fonts-color-emoji
 		# programming
 		poetry
 	];

@@ -8,7 +8,7 @@
   stylix.targets.neovim.enable = true;
   stylix.targets.mako.enable = false;
   stylix.targets.mangohud.enable = false;
-  stylix.targets.vscode.profileNames = [
+  stylix.targets.vscodium.profileNames = [
     "default"
     "clang"
     "clang-42"
