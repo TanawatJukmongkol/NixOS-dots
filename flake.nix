@@ -50,7 +50,8 @@
     # sus
     prismlauncher = {
       url = "github:Diegiwg/PrismLauncher-Cracked";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # needs llvmPackages_22, which nixos-25.05 doesn't have
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
@@ -108,7 +109,6 @@
         specialArgs = {inherit inputs outputs; };
         modules = [
           # > Our main nixos configuration file <
-          hyprland.nixosModules.default
           auto-cpufreq.nixosModules.default
           stylix.nixosModules.stylix
           mikuboot.nixosModules.default

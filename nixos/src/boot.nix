@@ -23,8 +23,8 @@
       device = "nodev";
       useOSProber = true;
       configurationLimit = 10;
-	  gfxmodeBios = "2560x1440";
-	  gfxmodeEfi = "2560x1440";
+	  gfxmodeBios = "2560x1600,auto";
+	  gfxmodeEfi = "2560x1600,auto";
 	  extraFiles = {
         "dsdt.aml" = "${../patch/hpomen_acpi_patch.aml}";
         # "dsdt.cpio" = "${./hpomen_acpi_patch.cpio}";
@@ -43,6 +43,10 @@ GRUB_GFXPAYLOAD_LINUX=keep
     themePackages = [ pkgs.mikuboot ];
     theme = "mikuboot";
   };
+
+  # Load the Intel driver in the initrd (early KMS) so Plymouth starts
+  # at native resolution instead of the firmware framebuffer's mode.
+  boot.initrd.kernelModules = [ "i915" ];
 
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
   boot.kernelModules = [

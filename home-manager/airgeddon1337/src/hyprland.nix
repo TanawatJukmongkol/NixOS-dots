@@ -7,10 +7,13 @@
 	wayland.windowManager.hyprland = {
 		enable = true;
 		package = pkgs.hyprland-flake.hyprland;
-		portalPackage = pkgs.hyprland-flake.xdg-desktop-portal-hyprland;
+		# Portal is provided by the NixOS programs.hyprland module; the flake's
+		# xdg-desktop-portal-hyprland no longer accepts HM's `hyprland` override.
+		portalPackage = null;
 		# plugins = with pkgs.hyprland-plugins; [
+		# hyprwinwrap was removed upstream from hyprland-plugins and nixpkgs.
 		plugins = with pkgs.unstable.hyprlandPlugins; [
-			hyprwinwrap
+			# hyprwinwrap
 		];
 		#  ++ (with pkgs; [
 		# 	hyprspace-flake.Hyprspace
@@ -240,12 +243,12 @@
 			### Reset ###
 			submap = reset
 			### plugins ###
-			plugin {
-				hyprwinwrap {
-					# class is an EXACT match and NOT a regex!
-					class = GLava
-				}
-			}
+			# plugin {
+			# 	hyprwinwrap {
+			# 		# class is an EXACT match and NOT a regex!
+			# 		class = GLava
+			# 	}
+			# }
 		'';
 	};
 	programs.hyprlock = {
